@@ -39,7 +39,7 @@
   .btn.primary { background:var(--accent); color:#fff; }
   .btn.ghost { border-color:#c9d0dc; background:#fff; }
   .btns { display:flex; gap:12px; flex-wrap:wrap; }
-  .btn:active, .cta:active, .tabs button:active { scale:.97; }
+  .btn:active, .cta:active { scale:.97; }
   @media (hover:hover) {
     nav > a:not(.cta):hover { color:var(--accent); text-decoration:underline; text-underline-offset:6px; }
     .btn.primary:hover, nav .cta:hover { background:var(--accent-dark); } .btn.ghost:hover { border-color:var(--accent); }
@@ -88,19 +88,17 @@
   .story h3 { font-size:25px; letter-spacing:-.03em; line-height:1.4; margin-bottom:12px; }
   .story p { color:#333c48; }
 
-  .tabs { display:flex; flex-wrap:wrap; gap:8px; margin-bottom:24px; }
-  .tabs button { font:inherit; font-size:16px; font-weight:600; min-height:46px; padding:6px 18px; border-radius:99px; border:1px solid #c9d0dc; background:#fff; color:var(--ink); cursor:pointer; transition:background-color .15s, border-color .15s, color .15s, scale .15s; }
-  .tabs button[aria-pressed=true] { background:var(--accent); border-color:var(--accent); color:#fff; }
-  .posts { display:grid; grid-template-columns:repeat(3,1fr); gap:18px; }
-  .post { display:flex; flex-direction:column; background:#fff; border-radius:16px; padding:22px 24px; box-shadow:0 0 0 1px var(--line); transition:box-shadow .15s; }
-  .post em { font-style:normal; font-weight:700; font-size:15px; color:var(--gold); }
-  .post b { margin:6px 0 8px; font-size:18px; line-height:1.5; letter-spacing:-.02em; text-wrap:pretty; }
-  .post p { color:var(--sub); font-size:16px; line-height:1.65; margin-bottom:14px; display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden; }
-  .post time { margin-top:auto; color:var(--sub); font-size:15px; font-variant-numeric:tabular-nums; }
-  .post:active { background:var(--soft); }
-  @media (hover:hover) { .post:hover { box-shadow:0 0 0 1px var(--accent); } .post:hover b { text-decoration:underline; text-underline-offset:4px; } .tabs button:not([aria-pressed=true]):hover { border-color:var(--accent); } }
+  .posts { display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:28px 16px; }
+  .post { display:block; border-radius:12px; }
+  .post .im { display:grid; place-items:center; aspect-ratio:1; border-radius:12px; overflow:hidden; background:var(--soft); position:relative; }
+  .post .im::after { content:""; position:absolute; inset:0; border-radius:12px; box-shadow:inset 0 0 0 1px rgba(0,0,0,.09); pointer-events:none; }
+  .post .im img { width:100%; height:100%; object-fit:cover; }
+  .post .im img.none { width:42%; height:auto; opacity:.7; }
+  .post b { display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden; margin:12px 0 4px; font-size:16px; line-height:1.5; letter-spacing:-.02em; }
+  .post time { color:var(--sub); font-size:15px; font-variant-numeric:tabular-nums; }
+  .post:active .im { opacity:.85; }
+  @media (hover:hover) { .post:hover b { text-decoration:underline; text-underline-offset:4px; } }
   .bmore { display:flex; justify-content:center; flex-wrap:wrap; gap:12px; margin-top:30px; }
-  .bmore button { font-family:inherit; color:inherit; cursor:pointer; } [hidden] { display:none !important; }
 
   .faq { max-width:860px; }
   .faq details { background:#fff; border-radius:14px; margin-bottom:12px; box-shadow:0 0 0 1px var(--line); }
@@ -137,7 +135,7 @@
     .menu div a { display:flex; align-items:center; min-height:48px; padding:0 16px; border-radius:9px; }
     .menu div a:active { background:var(--soft); }
     .hero .wrap, .about, .story { gap:36px; }
-    .grid, .posts { grid-template-columns:repeat(2,1fr); }
+    .grid { grid-template-columns:repeat(2,1fr); } .posts { grid-template-columns:repeat(3,minmax(0,1fr)); }
     .career ul { grid-template-columns:1fr; }
     .contact .in { padding:36px; }
   }
@@ -151,11 +149,11 @@
     .hero .btn { flex:1 1 auto; }
     .points .box { grid-template-columns:1fr; } .points .item { border-left:0; border-top:1px solid var(--line); padding:20px 22px; } .points .item:first-child { border-top:0; }
     section { padding:60px 0; } .sec-head { margin-bottom:26px; }
-    .about, .story, .grid, .posts { grid-template-columns:minmax(0,1fr); }
+    .about, .story, .grid { grid-template-columns:minmax(0,1fr); }
     .about, .story { gap:22px; } .story { margin-bottom:44px; } .story:nth-child(odd) .pic { order:0; } .story h3 { font-size:22px; }
     .career { margin-top:32px; }
     .grid { gap:14px; } .card { display:grid; grid-template-columns:112px 1fr; } .card img { height:100%; aspect-ratio:auto; } .card .body { padding:18px 18px 20px; } .card h3 { font-size:18px; }
-    .posts { gap:12px; } .post { padding:18px 20px; } .tabs button { padding:6px 15px; }
+    .posts { grid-template-columns:repeat(2,minmax(0,1fr)); gap:22px 12px; } .post:last-child:nth-child(odd) { display:none; }
     .faq summary { padding:16px 18px; font-size:17px; } .faq details p { padding:0 18px 18px; }
     .contact { grid-template-columns:1fr; border-radius:18px; } .contact .in { padding:30px 22px; } .contact .btn { flex:1 1 100%; } .contact figure { order:-1; aspect-ratio:3/2; min-height:0; }
     footer { padding-bottom:calc(104px + env(safe-area-inset-bottom)); }
@@ -244,10 +242,9 @@
 </div></section>
 
 <section id="blog" class="alt"><div class="wrap">
-  <div class="sec-head"><span class="eyebrow">블로그</span><h2>궁금한 등기, 주제별로 찾아보세요</h2></div>
-  <div class="tabs" id="tabs" role="group" aria-label="글 주제" hidden></div>
-  <div class="posts" id="posts"><a class="post" href="https://blog.naver.com/ki1281/224125893560" target="_blank" rel="noopener"><em>상속등기</em><b>외국인 상속등기 절차, 협의분할·법정지분·필요서류 한 번에 정리</b><time datetime="2025-12-29">2025.12.29</time></a><a class="post" href="https://blog.naver.com/ki1281/224120215303" target="_blank" rel="noopener"><em>상업·신탁·경매</em><b>경매컨설팅ㅣ부동산 경매절차 흐름도</b><time datetime="2025-12-23">2025.12.23</time></a><a class="post" href="https://blog.naver.com/ki1281/224118857169" target="_blank" rel="noopener"><em>상업·신탁·경매</em><b>신탁등기란 무엇인가? 개념부터 세금까지</b><time datetime="2025-12-22">2025.12.22</time></a><a class="post" href="https://blog.naver.com/ki1281/224111974296" target="_blank" rel="noopener"><em>상업·신탁·경매</em><b>상업등기 신청 준비서류 및 회사 설립시 필요서류</b><time datetime="2025-12-16">2025.12.16</time></a><a class="post" href="https://blog.naver.com/ki1281/224102554451" target="_blank" rel="noopener"><em>상속등기</em><b>서울 상속등기, 일반 상속 관련 필요 서류</b><time datetime="2025-12-08">2025.12.08</time></a><a class="post" href="https://blog.naver.com/ki1281/223982452676" target="_blank" rel="noopener"><em>상속등기</em><b>외국인상속등기 복잡한 절차이기에</b><time datetime="2025-08-28">2025.08.28</time></a></div>
-  <div class="bmore"><button class="btn ghost" type="button" id="more" hidden>글 더 보기</button><a class="btn ghost" href="https://blog.naver.com/ki1281" target="_blank" rel="noopener">네이버 블로그로 가기</a></div>
+  <div class="sec-head"><span class="eyebrow">블로그</span><h2>등기와 법률 업무, 글로 정리했습니다</h2></div>
+  <div class="posts" id="posts"><a class="post" href="https://blog.naver.com/ki1281/224125893560" target="_blank" rel="noopener"><span class="im"><img src="blog-img/224125893560.jpg" width="400" height="400" alt="" loading="lazy"></span><b>외국인 상속등기 절차, 협의분할·법정지분·필요서류 한 번에 정리</b><time datetime="2025-12-29">2025.12.29</time></a><a class="post" href="https://blog.naver.com/ki1281/224121335961" target="_blank" rel="noopener"><span class="im"><img src="blog-img/224121335961.jpg" width="400" height="400" alt="" loading="lazy"></span><b>법무사 김용섭 사무소 오시는길</b><time datetime="2025-12-24">2025.12.24</time></a><a class="post" href="https://blog.naver.com/ki1281/224120215303" target="_blank" rel="noopener"><span class="im"><img src="blog-img/224120215303.jpg" width="400" height="400" alt="" loading="lazy"></span><b>경매컨설팅ㅣ부동산 경매절차 흐름도</b><time datetime="2025-12-23">2025.12.23</time></a><a class="post" href="https://blog.naver.com/ki1281/224118857169" target="_blank" rel="noopener"><span class="im"><img src="blog-img/224118857169.jpg" width="400" height="400" alt="" loading="lazy"></span><b>신탁등기란 무엇인가? 개념부터 세금까지</b><time datetime="2025-12-22">2025.12.22</time></a><a class="post" href="https://blog.naver.com/ki1281/224115634268" target="_blank" rel="noopener"><span class="im"><img src="blog-img/224115634268.jpg" width="400" height="400" alt="" loading="lazy"></span><b>법무사김용섭 협업세무사</b><time datetime="2025-12-19">2025.12.19</time></a><a class="post" href="https://blog.naver.com/ki1281/224111974296" target="_blank" rel="noopener"><span class="im"><img src="blog-img/224111974296.jpg" width="400" height="400" alt="" loading="lazy"></span><b>상업등기 신청 준비서류 및 회사 설립시 필요서류</b><time datetime="2025-12-16">2025.12.16</time></a><a class="post" href="https://blog.naver.com/ki1281/224102554451" target="_blank" rel="noopener"><span class="im"><img src="blog-img/224102554451.jpg" width="400" height="400" alt="" loading="lazy"></span><b>서울 상속등기, 일반 상속 관련 필요 서류</b><time datetime="2025-12-08">2025.12.08</time></a><a class="post" href="https://blog.naver.com/ki1281/224095770541" target="_blank" rel="noopener"><span class="im"><img src="blog-img/224095770541.jpg" width="400" height="400" alt="" loading="lazy"></span><b>김용섭법무사 주요업무</b><time datetime="2025-12-02">2025.12.02</time></a><a class="post" href="https://blog.naver.com/ki1281/224091253283" target="_blank" rel="noopener"><span class="im"><img src="blog-img/224091253283.jpg" width="400" height="400" alt="" loading="lazy"></span><b>법무사 김용섭 사무소 소개</b><time datetime="2025-11-28">2025.11.28</time></a><a class="post" href="https://blog.naver.com/ki1281/223982452676" target="_blank" rel="noopener"><span class="im"><img src="blog-img/223982452676.jpg" width="400" height="400" alt="" loading="lazy"></span><b>외국인상속등기 복잡한 절차이기에</b><time datetime="2025-08-28">2025.08.28</time></a><a class="post" href="https://blog.naver.com/ki1281/223982445333" target="_blank" rel="noopener"><span class="im"><img src="blog-img/223982445333.jpg" width="400" height="400" alt="" loading="lazy"></span><b>외국인등기 부동산 문제 쉽지 않기에</b><time datetime="2025-08-27">2025.08.27</time></a><a class="post" href="https://blog.naver.com/ki1281/223982434038" target="_blank" rel="noopener"><span class="im"><img src="blog-img/223982434038.jpg" width="400" height="400" alt="" loading="lazy"></span><b>외국인등기전문 부동산 취득하는 상황이라면</b><time datetime="2025-08-26">2025.08.26</time></a><a class="post" href="https://blog.naver.com/ki1281/223979584759" target="_blank" rel="noopener"><span class="im"><img src="blog-img/223979584759.jpg" width="400" height="400" alt="" loading="lazy"></span><b>외국인등기 법무사 상속 협의분할 한다면</b><time datetime="2025-08-25">2025.08.25</time></a><a class="post" href="https://blog.naver.com/ki1281/223979579208" target="_blank" rel="noopener"><span class="im"><img src="blog-img/223979579208.jpg" width="400" height="400" alt="" loading="lazy"></span><b>외국인상속등기 국내 입국 없이 진행하려면</b><time datetime="2025-08-22">2025.08.22</time></a><a class="post" href="https://blog.naver.com/ki1281/223975763002" target="_blank" rel="noopener"><span class="im"><img src="blog-img/223975763002.jpg" width="400" height="400" alt="" loading="lazy"></span><b>외국인부동산등기 효율적으로 준비하려면</b><time datetime="2025-08-21">2025.08.21</time></a></div>
+  <div class="bmore"><a class="btn ghost" href="https://blog.naver.com/prologue/PrologueList.naver?blogId=ki1281" target="_blank" rel="noopener">네이버 블로그에서 더 보기</a></div>
 </div></section>
 
 <section id="faq"><div class="wrap">
@@ -295,48 +292,30 @@
   document.addEventListener('click', function (e) { if (!e.target.closest('.menu')) menu.open = false; });
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && menu.open) { menu.open = false; menu.querySelector('summary').focus(); } });
 
-  // 네이버 블로그 글: blog.xml(새 글) → 안 되면 blog-backup.xml(만들 때 저장한 글) → 그것도 안 되면 위에 적힌 글 그대로
-  var BLOG = 'https://blog.naver.com/ki1281/', STEP = 6, ORDER = ['외국인등기', '외국인 부동산', '상속등기', '상업·신탁·경매', '사무소 안내'];
-  var box = document.getElementById('posts'), tabs = document.getElementById('tabs'), more = document.getElementById('more');
+  // 네이버 블로그 프롤로그와 같은 최근 글 15개(그림·제목·날짜). blog.xml 을 못 읽으면 아래에 적힌 글이 그대로 나옵니다
+  var BLOG = 'https://blog.naver.com/ki1281/', COUNT = 15, box = document.getElementById('posts');
   function plain(h) { return (new DOMParser().parseFromString(h, 'text/html').body.textContent || '').replace(/[\s\u200b]+/g, ' ').trim(); }
-  function el(tag, text) { var e = document.createElement(tag); e.textContent = text; return e; }
-  function group(cat, t) {
-    if (/오시는|협업|주요업무/.test(cat) || /사무소 소개/.test(t)) return '사무소 안내';
-    if (/상속/.test(t)) return '상속등기';
-    if (/상업등기|신탁|경매|법인/.test(cat + t) && !/외국인/.test(t)) return '상업·신탁·경매';
-    return /부동산/.test(t) ? '외국인 부동산' : '외국인등기';
+  function picture(id, src) {                      // 저장해 둔 그림 → 블로그 그림 → 법무사 문양
+    var m = /^https:\/\/[a-z0-9-]+\.pstatic\.net(\/[^?"]+)/.exec(src || ''), next = m ? ['blogimg' + m[1]] : [], i = new Image();
+    i.alt = ''; i.width = i.height = 400; i.loading = 'lazy';
+    i.onerror = function () { if (next.length) i.src = next.shift(); else { i.onerror = null; i.className = 'none'; i.src = 'img/emblem.png'; } };
+    i.src = 'blog-img/' + id + '.jpg'; return i;
   }
-  function read(it) {
+  function card(it) {
     var get = function (n) { n = it.getElementsByTagName(n)[0]; return n ? n.textContent.trim() : ''; };
-    var link = get('link').split('?')[0], t = plain(get('title')), x = plain(get('description'));
-    if (link.indexOf(BLOG) !== 0 || !t) return null;
-    if (x.indexOf(t) === 0) x = x.slice(t.length).trim();
-    x = x.replace(/[.\s]+$/, '').replace(/^안녕하세요[^.!?]*[.!?]\s*/, '');
-    if (!/^[가-힣]/.test(x) || !/[다요까][.?! ]/.test(x)) x = '';
+    var link = get('link').split('?')[0], t = plain(get('title')), id = link.slice(BLOG.length);
+    if (link.indexOf(BLOG) !== 0 || !/^\d+$/.test(id) || !t) return null;
+    var a = document.createElement('a'), im = document.createElement('span'), b = document.createElement('b');
+    a.className = 'post'; a.href = link; a.target = '_blank'; a.rel = 'noopener'; im.className = 'im';
+    im.appendChild(picture(id, (/<img[^>]+src="([^"]+)"/.exec(get('description')) || [])[1])); b.textContent = t; a.appendChild(im); a.appendChild(b);
     var d = new Date(new Date(get('pubDate')).getTime() + 9 * 3600e3);
-    return { link: link, t: t, x: x, g: group(get('category'), t), d: isNaN(d) ? '' : d.toISOString().slice(0, 10) };
+    if (!isNaN(d)) { var e = document.createElement('time'); e.dateTime = d.toISOString().slice(0, 10); e.textContent = e.dateTime.replace(/-/g, '.'); a.appendChild(e); }
+    return { id: id, el: a };
   }
-  function card(p) {
-    var a = document.createElement('a'); a.className = 'post'; a.href = p.link; a.target = '_blank'; a.rel = 'noopener';
-    a.appendChild(el('em', p.g)); a.appendChild(el('b', p.t));
-    if (p.x) a.appendChild(el('p', p.x + '…'));
-    if (p.d) { var t = el('time', p.d.replace(/-/g, '.')); t.dateTime = p.d; a.appendChild(t); }
-    return a;
-  }
-  function load(u) { return fetch(u).then(function (r) { if (!r.ok) throw new Error(r.status); return r.text(); }).then(function (x) {
-    var seen = {}, L = [].map.call(new DOMParser().parseFromString(x, 'text/xml').getElementsByTagName('item'), read).filter(function (p) {
-      if (!p || seen[p.t + p.x]) return false; return seen[p.t + p.x] = true; });
-    if (!L.length) throw new Error('empty'); return L; }); }
-  load('blog.xml').catch(function () { return load('blog-backup.xml'); }).then(function (all) {
-    var list, shown;
-    function show() { var from = shown; list.slice(shown, shown + STEP).forEach(function (p) { box.appendChild(card(p)); }); shown += STEP; more.hidden = shown >= list.length; return box.children[from]; }
-    function pick(g) {
-      list = all.filter(function (p) { return g ? p.g === g : p.g !== '사무소 안내'; }); shown = 0; box.textContent = ''; show();
-      [].forEach.call(tabs.children, function (b) { b.setAttribute('aria-pressed', b.dataset.g === g); });
-    }
-    [''].concat(ORDER.filter(function (g) { return all.some(function (p) { return p.g === g; }); })).forEach(function (g) {
-      var b = el('button', g || '최근 글'); b.type = 'button'; b.dataset.g = g; b.onclick = function () { pick(g); }; tabs.appendChild(b); });
-    tabs.hidden = false; pick(''); more.onclick = function () { var f = show(); if (f) f.focus({ preventScroll: true }); };
+  fetch('blog.xml').then(function (r) { if (!r.ok) throw new Error(r.status); return r.text(); }).then(function (x) {
+    var L = [].map.call(new DOMParser().parseFromString(x, 'text/xml').getElementsByTagName('item'), card).filter(Boolean).slice(0, COUNT);
+    if (!L.length || (box.firstElementChild && box.firstElementChild.href === BLOG + L[0].id)) return;      // 새 글이 없으면 그대로
+    box.textContent = ''; L.forEach(function (p) { box.appendChild(p.el); });
   }).catch(function (e) { console.warn('blog', e); });
 })();
 </script>

@@ -30,6 +30,18 @@
 		}
 	}
 
+	# 새 글의 대표 그림 (저장해 둔 그림이 없을 때만 씀)
+	handle_path /blogimg/* {
+		rewrite * {path}?type=w466
+		reverse_proxy https://postfiles.pstatic.net {
+			header_up Host {upstream_hostport}
+			header_up Referer https://blog.naver.com/
+			header_up -Cookie
+			header_down -Set-Cookie
+			header_down Cache-Control "public, max-age=86400"
+		}
+	}
+
 	handle {
 		file_server
 	}
