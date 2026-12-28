@@ -10,6 +10,14 @@
 	header X-Content-Type-Options nosniff
 	header /img/* Cache-Control "public, max-age=86400"
 
+	# 임시 주소(railway.app)는 정식 주소와 내용이 같아서 검색에서 제외
+	@temp host *.up.railway.app
+	header @temp X-Robots-Tag "noindex, nofollow"
+
+	# www 를 붙여 들어오면 대표 주소로 이동 (Railway 와 DNS 에 www 를 추가했을 때)
+	@www host www.kimys1281.com
+	redir @www https://kimys1281.com{uri} 301
+
 	# 네이버 블로그 새 글 목록 (홈페이지의 "블로그" 칸이 읽어 갑니다)
 	handle /blog.xml {
 		rewrite * /{$BLOG_ID:ki1281}.xml
