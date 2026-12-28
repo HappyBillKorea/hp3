@@ -10,10 +10,6 @@
 	header X-Content-Type-Options nosniff
 	header /img/* Cache-Control "public, max-age=86400"
 
-	# 임시 주소(railway.app)는 검색에서 제외. 정식 도메인을 연결하면 그 주소에는 붙지 않습니다
-	@temp host *.up.railway.app
-	header @temp X-Robots-Tag "noindex, nofollow"
-
 	# 네이버 블로그 새 글 목록 (홈페이지의 "블로그" 칸이 읽어 갑니다)
 	handle /blog.xml {
 		rewrite * /{$BLOG_ID:ki1281}.xml
